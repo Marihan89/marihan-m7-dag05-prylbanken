@@ -4,9 +4,13 @@
 //   - är svar.ok false? kasta: throw new Error(`Kunde inte hämta prylar (${svar.status})`)
 //   - annars: return (await svar.json()) as Pryl[];
 // (fetch kastar inte fel för 404/500, därför måste du kolla svar.ok själv.)
-import type { Pryl } from "../types.ts";
+import type { Pryl } from '../types.ts'
 
 export async function hamtaPrylar(signal?: AbortSignal): Promise<Pryl[]> {
-  void signal;
-  return [];
+    void signal
+    const response = await fetch('/prylar.json', { signal })
+    if (!response.ok)
+        throw new Error(`Kunde inte hämta prylar (${response.status})`)
+    else return (await response.json()) as Pryl[]
+    return []
 }
