@@ -3,12 +3,20 @@
 //   - <p> som visar meddelande
 //   - <Button onClick={onForsokIgen}>Försök igen</Button>   (importera Button från ./Button.tsx)
 type FelmeddelandeProps = {
-  meddelande: string;
-  onForsokIgen: () => void;
-};
+    meddelande: string
+    onForsokIgen: () => void
+}
 
-export default function Felmeddelande({ meddelande, onForsokIgen }: FelmeddelandeProps) {
-  void meddelande;
-  void onForsokIgen;
-  return <div>Felmeddelande kommer här</div>;
+export default function Felmeddelande({
+    meddelande,
+    onForsokIgen
+}: FelmeddelandeProps) {
+    void meddelande
+    void onForsokIgen
+    return (
+        <div role="alert">
+            <p>{meddelande}</p>
+            <button onClick={onForsokIgen}>Försök igen</button>
+        </div>
+    )
 }
